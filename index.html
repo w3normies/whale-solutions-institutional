@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WHALE: cross-border settlement for regulated institutions</title>
+<meta name="description" content="WHALE settles foreign exchange, money transfers and virtual currency for regulated counterparties from Kelowna, British Columbia. One desk, one audit trail, from quote to release.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WHALE: cross-border settlement for regulated institutions">
+<meta property="og:description" content="Foreign exchange, money transfer and virtual currency settled on one desk, with the checks and the record kept with every instruction.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f9f8">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f9f8; --p-surface: #ebf0ee; --p-ink: #06525c; --p-muted: #1b5a63;
+  --p-accent: #06525c; --p-accent-ink: #f7f9f8; --p-action: #06525c; --p-action-ink: #f7f9f8;
+  --p-inv-bg: #06525c; --p-inv-surface: #205d66; --p-inv-ink: #f7f9f8; --p-inv-muted: #c1d0d2;
+  --p-inv-accent: #f7f9f8; --p-inv-accent-ink: #06525c; --p-inv-action: #f7f9f8; --p-inv-action-ink: #06525c;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/pipeline-board/fragment.css">
+<link rel="stylesheet" href="assets/moments/letters-assemble/moment.css">
+<link rel="stylesheet" href="assets/moments/iris-opens/moment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<style>
+  /* the product window: two panes in one frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  /* the feature cards' panels share one height (features-2x2) */
+  #activities .panel { --p-h: 300px; }
+  #activities .card > p { min-height: 3em; }
+  /* the release band's board */
+  #release .panel { --p-h: 420px; }
+  @media (max-width: 1023px) { #release .panel { --p-h: 420px; } }
+  /* the statement's type size is the moment's; keep its section on one screen */
+  #principle .mo-la__sub { max-width: 54ch; }
+
+  /* body copy reads at 7:1 on the page ground */
+  .card > p { color: var(--p-ink); }
+  /* a heading's second half stays the one lighter tone, at the size's own contrast */
+  :is(h1, h2) .muted { color: #5c8f97; }
+  .ground-inverse :is(h1, h2) .muted { color: var(--p-inv-muted); }
+  /* the hero's notice sits on its own window, never past its right edge */
+  @media (min-width: 640px) { .hero-visual .at-over { left: 56px; right: auto; bottom: 20px; } .hero-visual .ui-notify { width: 348px; } }
+  /* the hero's window has no sidebar: its one pane takes the whole frame */
+  .hero-visual .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  /* the release band's first line clears the change of ground */
+  #release .mo-io { --mo-gap: clamp(32px, 2.5vw, 40px); }
+  /* the questions split follows the page's one split line */
+  @media (min-width: 1024px) {
+    #questions .grid > .span-4 { grid-column: auto / span 5; }
+    #questions .grid > .span-7.start-6 { grid-column: 7 / span 6; }
+  }
+  /* the FAQ: two columns from 640 so the six answers read inside one screen */
+  @media (min-width: 640px) {
+    #questions .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+  /* a short laptop screen has one screen to spare: the answers set a step smaller */
+  @media (min-width: 1024px) and (max-height: 860px) {
+    #questions .faq > .faq__item { padding: 12px 0; }
+    #questions .faq :is(.faq__item > h3) { font-size: 17px; line-height: 1.3; }
+    #questions .faq p { font-size: 15px; line-height: 1.4; }
+  }
+  /* the footer's link row runs edge to edge */
+  @media (min-width: 1024px) {
+    .closing__links .grid > .span-4.stack-4 { grid-column: auto / span 6; }
+    .closing__links .grid > .footer__col { grid-column: auto / span 3; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .closing__links .grid > .footer__col { grid-column: auto / span 6; }
+  }
+  /* the questions section, stacked on a phone: the six answers two-up inside the one screen */
+  @media (max-width: 639px) {
+    #activities .panel { --p-h: 180px; }
+    #release .panel { --p-h: 396px; }
+    #questions .section-head > p:not(:last-child) { display: none; }
+    #questions .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+    #questions .faq > .faq__item { padding: 4px 0; }
+    #questions .faq :is(.faq__item > h3) { font-size: 16px; line-height: 1.3; }
+    #questions .faq p { font-size: 15px; line-height: 1.35; }
+  }
+  .qs-ico { vertical-align: -6px; margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">WHALE</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#desk">Settlement</a></div>
+      <div class="nav__item"><a class="nav__link" href="#activities">Activities</a></div>
+      <div class="nav__item"><a class="nav__link" href="#controls">Controls</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#contact">Start a discussion</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">Cross-border settlement for regulated institutions</h1>
+          <p class="t-lead">WHALE settles foreign exchange, money transfers and virtual currency for regulated counterparties from Kelowna, British Columbia. One desk, one audit trail, from quote to release.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#contact">Start a discussion<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#desk">See how settlement works</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Activities</dt><dd>FX, transfers and virtual currency</dd></div>
+            <div><dt>Base</dt><dd>Kelowna, British Columbia</dd></div>
+            <div><dt>Regulated as</dt><dd>FINTRAC money services business</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual frame frame--split span-6 start-7">
+          <div class="stage stage--fade-b">
+            <div class="at-corner to-edge" style="--ax:56px;--ay:56px">
+              <div class="ui ui-panel ui-win" data-ui="window" data-open="Open" data-work="Approving" data-done="Released" data-ui-opts='{"compact":true}'>
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb"><b>WHALE</b> <i>/</i> <b>Desk</b></span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+                </div>
+                <div class="ui-win__body">
+                  <div class="ui-win__main">
+                    <div class="ui-win__cols" aria-hidden="true"><span>Counterparty</span><span>Instruction</span><span>Status</span><span>Age</span></div>
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">NB</span><span class="ui-win__who">Nordbank AB</span><span class="ui-win__sub">USD 4,250,000 &middot; 2 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">2m</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MT</span><span class="ui-win__who">Meridian Trust</span><span class="ui-win__sub">EUR 1,800,000 &middot; 2 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">6m</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CC</span><span class="ui-win__who">Calder &amp; Co</span><span class="ui-win__sub">GBP 920,000 &middot; 3 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">11m</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">HB</span><span class="ui-win__who">Hokkai Bank</span><span class="ui-win__sub">JPY 640,000,000 &middot; 3 Dec</span><span class="ui-win__st is-you" data-st>Approving</span><span class="ui-win__age">18m</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">AP</span><span class="ui-win__who">Alba Payments</span><span class="ui-win__sub">USD 310,000 &middot; 3 Dec</span><span class="ui-win__st is-done" data-st>Released</span><span class="ui-win__age">24m</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LC</span><span class="ui-win__who">Vantia Capital</span><span class="ui-win__sub">CHF 750,000 &middot; 4 Dec</span><span class="ui-win__st is-done" data-st>Released</span><span class="ui-win__age">31m</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RS</span><span class="ui-win__who">Ridge Settlement</span><span class="ui-win__sub">CAD 1,200,000 &middot; 4 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">38m</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">OB</span><span class="ui-win__who">Ostwald Bank</span><span class="ui-win__sub">SEK 9,400,000 &middot; 5 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">45m</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">PM</span><span class="ui-win__who">Pelta Markets</span><span class="ui-win__sub">SGD 2,100,000 &middot; 5 Dec</span><span class="ui-win__st is-done" data-st>Released</span><span class="ui-win__age">52m</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="at-over" style="--bx:24px;--by:-40px">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">USD 4,250,000 released<time>now</time></span><span class="ui-note__body">Nordbank AB, value 2 December</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Sanctions screen cleared<time>4m</time></span><span class="ui-note__body">Meridian Trust, one director</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">EUR leg confirmed<time>12m</time></span><span class="ui-note__body">Calder &amp; Co, 1,800,000</span></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="desk" aria-labelledby="desk-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="desk-h">Every settlement instruction, from quote to release</h2>
+        </div>
+        <div class="span-6 start-7">
+          <p>The list holds every open instruction with its counterparty, currency and value date. The open instruction shows the amount, the two legs and who released it.</p>
+          <p><a class="link" href="#contact">See the settlement desk</a></p>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The WHALE settlement desk: a list of open instructions beside the open instruction 4471" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Open" data-work="Approving" data-done="Released" data-ui-still>
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><b>WHALE</b> <i>/</i> <b>Desk</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Open<em>24</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Mine<em>6</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Waiting<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Released</span>
+                <span class="ui-win__label">Views</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>FX</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Transfers</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Counterparty</span><span>Instruction</span><span>Status</span><span>Age</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">NB</span><span class="ui-win__who">Nordbank AB</span><span class="ui-win__sub">USD 4,250,000 &middot; 2 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">2m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MT</span><span class="ui-win__who">Meridian Trust</span><span class="ui-win__sub">EUR 1,800,000 &middot; 2 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">6m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CC</span><span class="ui-win__who">Calder &amp; Co</span><span class="ui-win__sub">GBP 920,000 &middot; 3 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">11m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">HB</span><span class="ui-win__who">Hokkai Bank</span><span class="ui-win__sub">JPY 640,000,000 &middot; 3 Dec</span><span class="ui-win__st is-you" data-st>Approving</span><span class="ui-win__age">18m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">AP</span><span class="ui-win__who">Alba Payments</span><span class="ui-win__sub">USD 310,000 &middot; 3 Dec</span><span class="ui-win__st is-done" data-st>Released</span><span class="ui-win__age">24m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LC</span><span class="ui-win__who">Vantia Capital</span><span class="ui-win__sub">CHF 750,000 &middot; 4 Dec</span><span class="ui-win__st is-done" data-st>Released</span><span class="ui-win__age">31m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RS</span><span class="ui-win__who">Ridge Settlement</span><span class="ui-win__sub">CAD 1,200,000 &middot; 4 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">38m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">OB</span><span class="ui-win__who">Ostwald Bank</span><span class="ui-win__sub">SEK 9,400,000 &middot; 5 Dec</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">45m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">PM</span><span class="ui-win__who">Pelta Markets</span><span class="ui-win__sub">SGD 2,100,000 &middot; 5 Dec</span><span class="ui-win__st is-done" data-st>Released</span><span class="ui-win__age">52m</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">Settlement instruction 4471</div>
+              <div class="ui-doc__title">Instruction 4471, USD leg</div>
+              <div class="ui-doc__text">Settle <mark class="ui-doc__mark is-on">USD 4,250,000.00</mark> against EUR 3,940,000.00, value 2 December.</div>
+              <div class="ui-doc__text">The counterparty is <mark class="ui-doc__mark" data-kind="Hold" data-msg="Sanctions screen still open for one director." data-where="Counterparty file, updated 09:12">Nordbank AB</mark>, approved by the desk in Kelowna.</div>
+              <div class="ui-doc__text">Release waits for both legs to confirm. The record is kept with the instruction.</div>
+              <div class="ui-doc__text">Payment is sent to the account on file, not to one given in the message.</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Hold</span></div>
+              <div class="ui-doc__msg" data-doc-msg>Sanctions screen still open for one director.</div>
+              <div class="ui-doc__where" data-doc-where>Counterparty file, updated 09:12</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="activities" aria-labelledby="activities-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="activities-h">Three activities, one desk. <span class="muted">Foreign exchange, money transfer and virtual currency, settled together.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Screens every settlement counterparty</h3>
+            <p>Search the registry and the sanctions list before a rate is quoted. The result stays on the file with the instruction.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-search" data-ui="search">
+                  <div class="ui-search__field">
+                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                    <span class="ui-search__q"><span data-search-q>nordbank</span><i class="ui-search__caret"></i></span>
+                    <kbd class="ui-search__kbd">Ctrl K</kbd>
+                  </div>
+                  <div class="ui-search__group">Counterparty</div>
+                  <ul class="ui-search__list" data-search-list>
+                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t"><b>Nordbank</b> AB, Stockholm</span><span class="ui-search__m">Bank</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Nordbank</b> AB, sanctions screen</span><span class="ui-search__m">PDF</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg></span><span class="ui-search__t">Beneficial owner, <b>Nordbank</b></span><span class="ui-search__m">File</span></li>
+                  </ul>
+                  <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Checks the settlement release</h3>
+            <p>Five checks run in order. A release that fails one waits for a named approver, never for the desk.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:48px;--ay-sm:16px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head">
+                    <div class="ui-title">Release checks</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-checks-count>2 of 5</div>
+                  </div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Counterparty on file</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Sanctions screen clear</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Limit per currency</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Both legs confirmed</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Approver named</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Tells you before the settlement value date</h3>
+          <p>A payment short of funds or missing a confirmation arrives as a notice before the value date.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:48px;--ay-sm:16px">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Both legs confirmed<time>now</time></span><span class="ui-note__body">Instruction 4471, value 2 December</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">HB</span><span class="ui-note__text"><span class="ui-note__title">Approver needed<time>4m</time></span><span class="ui-note__body">JPY 640,000,000, above the desk limit</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Funds received<time>12m</time></span><span class="ui-note__body">Calder &amp; Co, GBP 920,000</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Quotes a settlement rate</h3>
+          <p>Ask for a pair and an amount. The desk answers with a rate and a value date you can hold.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px">
+              <div class="ui ui-panel ui-chat" data-ui="chat">
+                <div class="ui-head">
+                  <span class="ui-agent" aria-hidden="true"></span>
+                  <div class="ui-title">WHALE desk</div>
+                  <span class="ui-chat__online">Online</span>
+                  <span class="ui-spacer"></span>
+                </div>
+                <div class="ui-chat__body">
+                  <div class="ui-chat__day">Today, 09:41</div>
+                  <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">What is your rate for EUR 3,940,000 against USD, value 2 December?</span></div>
+                  <div class="ui-msg ui-msg--bot" data-chat-a>
+                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                    <span class="ui-msg__col">
+                      <span class="ui-chat__answer">1.0787. That settles <b>USD 4,250,000.00</b> on 2 December, and the rate holds until 16:00 your time.</span>
+                      <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Rate sheet, 09:38</span></span>
+                    </span>
+                  </div>
+                </div>
+                <div class="ui-chat__input"><span class="ui-chat__ph">Write a message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="controls" aria-labelledby="controls-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 split-col">
+          <div class="section-head">
+            <h2 id="controls-h">Every settlement release checked against your mandate</h2>
+          </div>
+          <p>Set the currencies, the limits and the approvers once. The desk applies them to every instruction, and a payment outside the mandate waits for a second approver.</p>
+          <div class="split-col__end">
+            <p><a class="link" href="#release">See the release controls</a></p>
+          </div>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="stage stage--fade-br">
+            <div class="at-right to-edge" style="--ax:32px;--ay:56px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">What the desk may release</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>4 of 5 on</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">USD up to 5,000,000</span><span class="ui-tg__sub">Above that, a second approver</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Release US dollars up to 5,000,000"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">EUR up to 4,000,000</span><span class="ui-tg__sub">Same value date, both legs</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Release euros up to 4,000,000"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Virtual currency</span><span class="ui-tg__sub">Only against a confirmed counterparty</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Release virtual currency"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Release outside office hours</span><span class="ui-tg__sub">Hands the instruction to the on-call approver</span></span>
+                    <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Release outside office hours"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Change the account on file</span><span class="ui-tg__sub">Two people, never one</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Change the account on file"><i></i></button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="principle" data-moment="letters-assemble" data-moment-opts='{"spread": 1}' aria-labelledby="principle-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="principle-h">Settlement, no guesswork</h2>
+      <p class="mo-la__sub">Every rate, every check and every release is written down before the money moves.</p>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="release" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="release-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="release-h">Settlement release is a decision. <span class="muted">Not a queue that clears itself.</span></h2>
+        <p>A release waits for the approver your mandate names. The log shows who released what, and when.</p>
+        <p><a class="link" href="#questions">See the release log</a></p>
+      </div>
+      <div class="panel">
+        <div class="stage stage--fade-b">
+          <div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:40px;--ay-sm:16px" data-ui-loop>
+            <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
+              <div class="ui-pipe__head">
+                <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
+                <span class="ui-pipe__repo">WHALE</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">instruction 4471</code>
+                <span class="ui-pipe__run">#4471</span>
+                <span class="ui-spacer"></span>
+                <span class="ui-pipe__total"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.25M6.5 1.75h3"/></svg><span data-pipe-total>1m 22s</span></span>
+                <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Released">Running</span>
+              </div>
+              <div class="ui-pipe__commit">
+                <span class="ui-avatar" data-tone="4">JD</span>
+                <span class="ui-pipe__msg">Release approved</span>
+                <code class="ui-pipe__sha">USB-4471</code>
+                <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Recall">Cancel</button>
+              </div>
+              <ol class="ui-pipe__steps">
+                <li class="ui-pipe__step is-done" data-step="quote"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">Quote</span></span><code class="ui-pipe__cmd">1.0787 fixed</code><span class="ui-pipe__time" data-time>4s</span><span class="ui-pipe__bar"><i></i></span></li>
+                <li class="ui-pipe__step is-done" data-step="confirm"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">Confirm</span></span><code class="ui-pipe__cmd">both legs</code><span class="ui-pipe__time" data-time>38s</span><span class="ui-pipe__bar"><i></i></span></li>
+                <li class="ui-pipe__step is-run" data-step="fund" style="--k:0.6"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">Fund</span></span><code class="ui-pipe__cmd">USD 4,250,000</code><span class="ui-pipe__time" data-time="1m 06s">40s</span><span class="ui-pipe__bar"><i></i></span></li>
+                <li class="ui-pipe__step" data-step="convert"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">Convert</span></span><code class="ui-pipe__cmd">EUR 3,940,000</code><span class="ui-pipe__time" data-time="1m 12s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+                <li class="ui-pipe__step" data-step="release"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__nm">Release</span></span><code class="ui-pipe__cmd">approver JD</code><span class="ui-pipe__time" data-time="41s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+              </ol>
+              <div class="ui-pipe__log" aria-hidden="true">
+                <span class="ui-pipe__line" data-step="quote"><b>$</b>rate EUR/USD 1.0787, value 2 Dec</span>
+                <span class="ui-pipe__line" data-step="quote">hold until 16:00 Kelowna</span>
+                <span class="ui-pipe__line" data-step="confirm"><b>$</b>confirm both legs</span>
+                <span class="ui-pipe__line" data-step="confirm">USD leg from Nordbank AB</span>
+                <span class="ui-pipe__line is-on" data-step="fund"><b>$</b>fund USD 4,250,000.00</span>
+                <span class="ui-pipe__line" data-step="convert"><b>$</b>convert to EUR 3,940,000.00</span>
+                <span class="ui-pipe__line" data-step="release"><b>$</b>release by approver JD</span>
+                <span class="ui-pipe__line" data-step="release">record kept with instruction 4471</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4">
+          <div class="section-head">
+            <h2 id="questions-h">Settlement questions</h2>
+            <p>What counterparties ask before the first instruction.</p>
+            <p><a class="link" href="mailto:partnership@whal.example" data-assumed><svg class="qs-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.25" y="5.25" width="17.5" height="13.5" rx="2"/><path d="m4.3 7.2 7.7 5.3 7.7-5.3"/></svg>Write to the partnership desk</a></p>
+          </div>
+        </div>
+        <div class="span-7 start-6">
+          <div class="faq">
+            <div class="faq__item">
+              <h3>Who can open a settlement account?</h3>
+              <p>Regulated institutions with a counterparty agreement: banks, payment firms and licensed virtual currency businesses.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Which currencies does settlement cover?</h3>
+              <p>USD, EUR, GBP, CHF, JPY, CAD, SEK and SGD against each other. A pair outside that list is quoted case by case.</p>
+            </div>
+            <div class="faq__item">
+              <h3>When does settlement release a payment?</h3>
+              <p>When both legs confirm and the approver your mandate names has released it. Nothing leaves on a queue alone.</p>
+            </div>
+            <div class="faq__item">
+              <h3>How is the settlement record kept?</h3>
+              <p>Every instruction carries its rate, its checks and its release, and the record stays with the payment.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Is WHALE registered for settlement?</h3>
+              <p>WHALE SOLUTIONS LIMITED is a money services business registered with FINTRAC in British Columbia.</p>
+            </div>
+            <div class="faq__item">
+              <h3>How do we start a settlement?</h3>
+              <p>Write to the partnership desk and we reply within two business days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Start a discussion</h2>
+        <p class="t-small muted">Write to the partnership desk. We reply within two business days.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:partnership@whal.example" data-assumed>Start a discussion<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">WHALE</a>
+          <p class="footer__lede">Cross-border settlement from Kelowna, British Columbia.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Settlement</h3><ul><li><a href="#desk">Desk</a></li><li><a href="#activities">Activities</a></li><li><a href="#controls">Controls</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#questions">Questions</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 WHALE SOLUTIONS LIMITED &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
