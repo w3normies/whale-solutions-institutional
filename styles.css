@@ -340,12 +340,6 @@ h2 {
   letter-spacing: 0.08em;
   fill: var(--fg);
 }
-.dia-note {
-  font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: 0.14em;
-  fill: #6c7a86;
-}
 .dia-v {
   font-family: var(--sans);
   font-size: 22px;
@@ -362,6 +356,7 @@ h2 {
    The loops begin when the cards first reach the viewport (app.js adds
    .is-live). Without that class — or with JavaScript off — the original
    static drawings are what shows. */
+
 
 .dia-run { opacity: 0; } /* extra dot on top of an endpoint; shown only while it travels */
 

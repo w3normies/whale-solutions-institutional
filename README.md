@@ -55,6 +55,14 @@ the viewport (`app.js` adds `.is-live`) and run once started, so nothing is
 animating off screen. Without JavaScript, or with `prefers-reduced-motion`, the
 drawings show their original static state — the same frames the suite asserts.
 
+### Drawing captions
+
+The drawings carry no caption labels: the four notes from the reference
+(AGREED RATE, AGREED ROUTE, SINGLE INSTRUCTION, IN-SCOPE LEG) were removed on
+29 Nov 2026, and the endpoint labels inside set A (CAD, USD, ORIGIN, BENEF., V)
+are all that remain. A second, fully wordless geometry set was built and then
+dropped by decision on 30 Nov 2026; it is not in the build.
+
 ## Tests
 
 ```bash

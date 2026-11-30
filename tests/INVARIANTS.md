@@ -61,6 +61,7 @@ regressing quietly.
 | Diagrams wait until the cards are reached | "diagrams wait until the cards are reached" | the loops run from page load, so they are half-finished (or already looping off screen) before anyone sees them |
 | All three marks start at one pace | "all three marks start moving at one pace" | a duration drifts, so the orbit no longer keeps step with the route cycle, or a mark loses its animation |
 | Reduced motion leaves the drawings at rest | "reduced motion leaves the drawings at rest" | the global `prefers-reduced-motion` block is dropped, leaving packets mid-flight for people who asked for still images |
+| The four caption labels stay removed | "the four caption labels are gone" | AGREED RATE / AGREED ROUTE / SINGLE INSTRUCTION / IN-SCOPE LEG creep back into a drawing |
 
 ## Not covered
 

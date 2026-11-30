@@ -210,6 +210,18 @@ try {
   await cdp.send('Emulation.setEmulatedMedia', { features: [] }, sessionId);
   check('reduced motion leaves the drawings at rest', calm.live && calm.running === 0 && calm.packets.every(o => o === 0), JSON.stringify(calm));
 
+  /* ---------- diagram labels and drawing sets ---------- */
+  await go(1440);
+  const captions = await evalv(`(() => {
+    const figs = [...document.querySelectorAll('.card-figure')];
+    const banned = /AGREED RATE|AGREED ROUTE|SINGLE INSTRUCTION|IN-SCOPE LEG/i;
+    return {
+      notes: document.querySelectorAll('.dia-note').length,
+      hits: figs.map(f => f.textContent).filter(t => banned.test(t))
+    };
+  })()`);
+  check('the four caption labels are gone', captions.notes === 0 && captions.hits.length === 0, JSON.stringify(captions));
+
   /* ---------- footer links ---------- */
   await go(1440);
   const footer = await evalv(`(() => {
