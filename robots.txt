@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tests/
+Disallow: /screenshots/
+
+Sitemap: https://whal.es/sitemap.xml

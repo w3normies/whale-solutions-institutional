@@ -30,6 +30,8 @@ Opening `index.html` directly also works; fonts fall back to system faces if off
 | `assets/favicon.svg` | Favicon — the W mark traced from the wordmark, white on `#006ec5`, 32-unit viewBox |
 | `assets/favicon-32.png` | Same icon rasterised for browsers without SVG favicons |
 | `assets/apple-touch-icon.png` | 180px square icon for iOS home screen (no rounded corners; iOS masks them) |
+| `robots.txt` | Crawl rules; disallows `/tests/` and `/screenshots/`, points at the sitemap |
+| `sitemap.xml` | Single-URL sitemap for `https://whal.es/` |
 | `tests/properties.mjs` | Property checks — see `tests/INVARIANTS.md` |
 
 ## Notes
