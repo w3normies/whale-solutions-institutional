@@ -1,8 +1,5 @@
 # Whales — reference-aligned build (v2)
 
-Static one-page site built to the layout, copy, and design tokens of
-https://little-new-whales.lovable.app/ (captured 29 Nov 2026).
-
 ## Run
 
 No build step.
