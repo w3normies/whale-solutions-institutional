@@ -27,7 +27,9 @@ Opening `index.html` directly also works; fonts fall back to system faces if off
 | `assets/whales-waterfront.webp` | Hero photo from the reference, 1774w — **stand-in, licence to confirm** |
 | `assets/whales-waterfront-960.webp` | Same photo at 960w for narrow viewports |
 | `assets/fonts/*.woff2` | Self-hosted Archivo, Newsreader, IBM Plex Mono (latin) |
-| `assets/favicon.svg` | Favicon |
+| `assets/favicon.svg` | Favicon — the W mark traced from the wordmark, white on `#006ec5`, 32-unit viewBox |
+| `assets/favicon-32.png` | Same icon rasterised for browsers without SVG favicons |
+| `assets/apple-touch-icon.png` | 180px square icon for iOS home screen (no rounded corners; iOS masks them) |
 | `tests/properties.mjs` | Property checks — see `tests/INVARIANTS.md` |
 
 ## Notes
